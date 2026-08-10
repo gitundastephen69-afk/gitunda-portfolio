@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>John Stephen Designs | Architecture & Design</title>
+
+<style>
+
+/* ================================
+   RESET
+================================ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #111827;
+    line-height: 1.6;
+}
+
+img {
+    width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* ================================
+   HEADER
+================================ */
+
+header {
+    background: #ffffff;
+    height: 78px;
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-symbol {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+}
+
+.logo-symbol span {
+    width: 7px;
+    background: #fdbb2d;
+    display: block;
+}
+
+.logo-symbol span:nth-child(1) {
+    height: 18px;
+}
+
+.logo-symbol span:nth-child(2) {
+    height: 30px;
+}
+
+.logo-symbol span:nth-child(3) {
+    height: 24px;
+}
+
+.logo-text strong {
+    display: block;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.logo-text small {
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #666;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+nav a {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #d59c0a;
+}
+
+.nav-button {
+    background: #fdbb2d;
+    padding: 12px 20px;
+    border-radius: 3px;
+}
+
+.menu {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+
+/* ================================
+   HERO
+================================ */
+
+.hero {
+    min-height: 600px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5,20,35,.92),
+            rgba(5,20,35,.55),
+            rgba(5,20,35,.15)
+        ),
+        url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+
+    padding: 80px 7%;
+
+    color: white;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-label {
+    color: #fdbb2d;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 6vw, 72px);
+    line-height: 1;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #fdbb2d;
+}
+
+.hero p {
+    max-width: 500px;
+    color: #e5e7eb;
+    font-size: 16px;
+}
+
+.buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 23px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 3px;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-yellow {
+    background: #fdbb2d;
+    color: #111;
+}
+
+.btn-outline {
+    border: 1px solid white;
+    color: white;
+    background: transparent;
+}
+
+
+/* ================================
+   SERVICES STRIP
+================================ */
+
+.service-strip {
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.service-mini {
+    padding: 30px 25px;
+    border-right: 1px solid #ddd;
+}
+
+.service-mini:last-child {
+    border-right: none;
+}
+
+.service-mini strong {
+    display: block;
+    font-size: 14px;
+}
+
+.service-mini span {
+    font-size: 11px;
+    color: #777;
+}
+
+
+/* ================================
+   GENERAL SECTIONS
+================================ */
+
+section {
+    padding: 90px 7%;
+}
+
+.section-title {
+    max-width: 600px;
+    margin-bottom: 45px;
+}
+
+.section-title small {
+    color: #c28c05;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-title h2 {
+    font-size: 42px;
+    line-height: 1.1;
+    margin: 12px 0;
+}
+
+.section-title p {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+
+/* ================================
+   ABOUT
+================================ */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.about-image {
+    position: relative;
+}
+
+.about-image img {
+    height: 450px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.about-badge {
+    position: absolute;
+    bottom: 20px;
+    left: -20px;
+
+    background: #07192b;
+    color: white;
+
+    padding: 18px 25px;
+}
+
+.about-badge strong {
+    color: #fdbb2d;
+    font-size: 30px;
+}
+
+.about-text p {
+    color: #68717b;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.check-list {
+    list-style: none;
+    margin: 25px 0;
+}
+
+.check-list li {
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+.check-list li::before {
+    content: "✓";
+    background: #fdbb2d;
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+
+/* ================================
+   SERVICES
+================================ */
+
+.services-section {
+    background: #f6f7f8;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 30px 25px;
+    border-top: 3px solid #fdbb2d;
+    box-shadow: 0 10px 30px rgba(0,0,0,.06);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #68717b;
+    font-size: 12px;
+}
+
+.card ul {
+    margin-top: 15px;
+    padding-left: 17px;
+    color: #555;
+    font-size: 11px;
+}
+
+
+/* ================================
+   FEATURED PROJECTS
+================================ */
+
+.projects {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-auto-rows: 250px;
+    gap: 15px;
+}
+
+.project {
+    position: relative;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #07192b;
+}
+
+.project.large {
+    grid-row: span 2;
+}
+
+.project img {
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.project:hover img {
+    transform: scale(1.08);
+}
+
+.project-info {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: white;
+    z-index: 2;
+}
+
+.project-info small {
+    color: #fdbb2d;
+    font-weight: bold;
+}
+
+.project-info h3 {
+    margin-top: 5px;
+}
+
+
+/* ================================
+   PORTFOLIO
+================================ */
+
+.portfolio-section {
+    background: #07192b;
+    color: white;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.filter {
+    background: transparent;
+    border: 1px solid #56687a;
+    color: white;
+    padding: 10px 17px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 11px;
+}
+
+.filter.active,
+.filter:hover {
+    background: #fdbb2d;
+    color: #111;
+    border-color: #fdbb2d;
+}
+
+.portfolio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.portfolio-item {
+    background: #10283d;
+    border-radius: 5px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-6px);
+}
+
+.portfolio-item img {
+    height: 280px;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.portfolio-info {
+    padding: 17px;
+}
+
+.portfolio-info small {
+    color: #fdbb2d;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.portfolio-info h3 {
+    font-size: 15px;
+    margin-top: 3px;
+}
+
+.hidden {
+    display: none;
+}
+
+
+/* ================================
+   ARCHITECTURAL DRAWINGS
+================================ */
+
+.drawings {
+    background: #f6f7f8;
+}
+
+.drawing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.drawing {
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+    overflow: hidden;
+}
+
+.drawing img {
+    height: 320px;
+    object-fit: cover;
+}
+
+.drawing-info {
+    padding: 20px;
+}
+
+.drawing-info h3 {
+    margin-bottom: 5px;
+}
+
+.drawing-info p {
+    color: #777;
+    font-size: 12px;
+}
+
+
+/* ================================
+   PROCESS
+================================ */
+
+.process {
+    background: white;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: #ddd;
+}
+
+.process-step {
+    padding: 30px;
+    background: white;
+}
+
+.process-step strong {
+    color: #fdbb2d;
+    font-size: 35px;
+}
+
+.process-step h3 {
+    margin: 10px 0;
+}
+
+.process-step p {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+
+/* ================================
+   REGISTER
+================================ */
+
+.register {
+    background: #07192b;
+    color: white;
+}
+
+.register-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.register h2 {
+    font-size: 42px;
+    line-height: 1.1;
+    margin: 15px 0;
+}
+
+.register h2 span {
+    color: #fdbb2d;
+}
+
+.register p {
+    color: #b9c2cc;
+    font-size: 14px;
+}
+
+.form-box {
+    background: #10283d;
+    padding: 30px;
+    border-radius: 5px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 13px;
+
+    background: #07192b;
+    color: white;
+
+    border: 1px solid #40556a;
+    border-radius: 3px;
+}
+
+textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #fdbb2d;
+}
+
+.form-box .btn {
+    width: 100%;
+}
+
+
+/* ================================
+   CONTACT
+================================ */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.contact-info {
+    display: grid;
+    gap: 15px;
+}
+
+.contact-item {
+    background: #f6f7f8;
+    border-left: 3px solid #fdbb2d;
+    padding: 14px 18px;
+}
+
+.contact-item small {
+    color: #a97900;
+    font-weight: bold;
+    display: block;
+}
+
+.contact-item strong {
+    font-size: 13px;
+}
+
+
+/* ================================
+   FOOTER
+================================ */
+
+footer {
+    background: #061522;
+    color: #c6d0d9;
+    padding: 55px 7% 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+}
+
+footer h4 {
+    color: #fdbb2d;
+    margin-bottom: 15px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+footer p,
+footer a {
+    font-size: 11px;
+    margin: 8px 0;
+}
+
+footer a:hover {
+    color: #fdbb2d;
+}
+
+.socials {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.socials a {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #526372;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.copyright {
+    border-top: 1px solid #253746;
+    margin-top: 40px;
+    padding: 18px 0;
+    text-align: center;
+    font-size: 10px;
+    color: #82909c;
+}
+
+
+/* ================================
+   LIGHTBOX
+================================ */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.92);
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 2000;
+
+    padding: 30px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90vh;
+    width: auto;
+    border: 4px solid white;
+}
+
+.close-lightbox {
+    position: absolute;
+    right: 30px;
+    top: 20px;
+
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media(max-width: 900px) {
+
+    nav {
+        gap: 15px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .portfolio {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .drawing-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .about,
+    .register-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+
+@media(max-width: 650px) {
+
+    header {
+        height: 68px;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    nav {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+
+        background: white;
+
+        display: none;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        padding: 15px 7%;
+
+        box-shadow: 0 10px 25px rgba(0,0,0,.1);
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    nav a {
+        padding: 12px 0;
+    }
+
+    .nav-button {
+        text-align: center;
+    }
+
+    .hero {
+        min-height: 560px;
+        padding: 60px 7%;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    section {
+        padding: 60px 7%;
+    }
+
+    .service-grid,
+    .cards,
+    .portfolio,
+    .drawing-grid,
+    .process-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 250px;
+    }
+
+    .project.large {
+        grid-row: auto;
+    }
+
+    .about-image img {
+        height: 330px;
+    }
+
+    .section-title h2,
+    .register h2 {
+        font-size: 34px;
+    }
+
+    .buttons .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ================================
+     HEADER
+================================ -->
+
+<header>
+
+    <a href="#home" class="logo">
+
+        <div class="logo-symbol">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="logo-text">
+            <strong>JOHN STEPHEN DESIGNS</strong>
+            <small>ARCHITECTURE • DESIGN • VISUALIZATION</small>
+        </div>
+
+    </a>
+
+
+    <div class="menu" onclick="toggleMenu()">
+        ☰
+    </div>
+
+
+    <nav id="navigation">
+
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+
+        <a href="#register" class="nav-button">
+            Start A Project
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- ================================
+     HERO
+================================ -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="hero-label">
+            ARCHITECTURE & DESIGN STUDIO
+        </div>
+
+        <h1>
+            We Build<br>
+            <span>Timeless Spaces.</span>
+        </h1>
+
+        <p>
+            From architectural concepts and detailed drawings
+            to stunning 3D visualizations, we create spaces
+            designed around your vision.
+        </p>
+
+        <div class="buttons">
+
+            <a href="#portfolio" class="btn btn-yellow">
+                Explore Our Work
+            </a>
+
+            <a href="#register" class="btn btn-outline">
+                Start Your Project
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================
+     SERVICES STRIP
+================================ -->
+
+<div class="service-strip">
+
+    <div class="service-grid">
+
+        <div class="service-mini">
+            <div>🏠</div>
+            <div>
+                <strong>Residential</strong>
+                <span>Homes & Villas</span>
+            </div>
+        </div>
+
+        <div class="service-mini">
+            <div>🏢</div>
+            <div>
+                <strong>Commercial</strong>
+                <span>Business Spaces</span>
+            </div>
+        </div>
+
+        <div class="service-mini">
+            <div>📐</div>
+            <div>
+                <strong>Technical Drawings</strong>
+                <span>Plans & Sections</span>
+            </div>
+        </div>
+
+        <div class="service-mini">
+            <div>🖥️</div>
+            <div>
+                <strong>3D Visualization</strong>
+                <span>Interior & Exterior</span>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================================
+     ABOUT
+================================ -->
+
+<section id="about">
+
+    <div class="about">
+
+        <div class="about-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85"
+                alt="Modern interior">
+
+            <div class="about-badge">
+                <strong>5+</strong>
+                <span>Years of<br>Design Experience</span>
+            </div>
+
+        </div>
+
+
+        <div class="about-text">
+
+            <div class="section-title">
+
+                <small>ABOUT THE STUDIO</small>
+
+                <h2>
+                    Design With Purpose.
+                    Built To Last.
+                </h2>
+
+            </div>
+
+            <p>
+                John Stephen Designs is an architecture and
+                visualization studio focused on creating
+                functional, beautiful and timeless spaces.
+            </p>
+
+            <p>
+                We combine creative architectural thinking
+                with detailed technical drawings and realistic
+                3D visualization to help clients understand
+                their projects before construction begins.
+            </p>
+
+
+            <ul class="check-list">
+
+                <li>Creative Architectural Design</li>
+
+                <li>Professional CAD Drawings</li>
+
+                <li>Photorealistic 3D Rendering</li>
+
+                <li>Interior & Exterior Design</li>
+
+                <li>Client-focused Project Consultation</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================
+     SERVICES
+================================ -->
+
+<section class="services-section" id="services">
+
+    <div class="section-title">
+
+        <small>WHAT WE DO</small>
+
+        <h2>
+            Architecture & Design Services
+        </h2>
+
+        <p>
+            Complete design solutions from the first idea
+            to detailed documentation and visualization.
+        </p>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="card-icon">🏛️</div>
+
+            <h3>Architecture</h3>
+
+            <p>
+                Thoughtful architectural solutions for
+                residential and commercial projects.
+            </p>
+
+            <ul>
+                <li>Concept Design</li>
+                <li>Space Planning</li>
+                <li>Building Design</li>
+                <li>Design Development</li>
+            </ul>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">📐</div>
+
+            <h3>Technical Drawings</h3>
+
+            <p>
+                Accurate drawings prepared for design
+                development and construction.
+            </p>
+
+            <ul>
+                <li>Floor Plans</li>
+                <li>Elevations</li>
+                <li>Sections</li>
+                <li>Detailed Drawings</li>
+            </ul>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">🖥️</div>
+
+            <h3>3D Visualization</h3>
+
+            <p>
+                High-quality architectural visualization
+                to bring your project to life.
+            </p>
+
+            <ul>
+                <li>Exterior Renders</li>
+                <li>Interior Renders</li>
+                <li>Walkthrough Concepts</li>
+                <li>3D Modeling</li>
+            </ul>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">🎨</div>
+
+            <h3>Interior Design</h3>
+
+            <p>
+                Elegant interior concepts combining
+                functionality and visual character.
+            </p>
+
+            <ul>
+                <li>Furniture Layout</li>
+                <li>Material Selection</li>
+                <li>Lighting Concepts</li>
+                <li>Interior Visualization</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================
+     FEATURED PROJECTS
+================================ -->
+
+<section>
+
+    <div class="section-title">
+
+        <small>SELECTED WORK</small>
+
+        <h2>
+            Featured Projects
+        </h2>
+
+    </div>
+
+
+    <div class="projects">
+
+
+        <div class="project large">
+
+            <img
+                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85"
+                alt="Luxury modern interior">
+
+            <div class="project-info">
+
+                <small>RESIDENTIAL</small>
+
+                <h3>
+                    Modern Luxury Residence
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="project">
+
+            <img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85"
+                alt="Modern house exterior">
+
+            <div class="project-info">
+
+                <small>3D EXTERIOR</small>
+
+                <h3>Contemporary Villa</h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="project">
+
+            <img
+                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85"
+                alt="Interior design">
+
+            <div class="project-info">
+
+                <small>INTERIOR</small>
+
+                <h3>Modern Living Space</h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="project">
+
+            <img
+                src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85"
+                alt="Modern kitchen">
+
+            <div class="project-info">
+
+                <small>INTERIOR</small>
+
+                <h3>Contemporary Kitchen</h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="project">
+
+            <img
+                src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=900&q=85"
+                alt="Modern bedroom">
+
+            <div class="project-info">
+
+                <small>INTERIOR</small>
+
+                <h3>Luxury Bedroom</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================
+     PORTFOLIO
+================================ -->
+
+<section class="portfolio-section" id="portfolio">
+
+    <div class="section-title">
+
+        <small>OUR PORTFOLIO</small>
+
+        <h2>
+            Explore Our Work
+        </h2>
+
+        <p>
+            Browse architectural visualizations,
+            technical drawings and design concepts.
+        </p>
+
+    </div>
+
+
+    <div class="filters">
+
+        <button class="filter active" onclick="filterPortfolio('all')">
+            ALL
+        </button>
+
+        <button class="filter" onclick="filterPortfolio('exterior')">
+            3D EXTERIOR
+        </button>
+
+        <button class="filter" onclick="filterPortfolio('interior')">
+            3D INTERIOR
+        </button>
+
+        <button class="filter" onclick="filterPortfolio('plan')">
+            FLOOR PLANS
+        </button>
+
+        <button class="filter" onclick="filterPortfolio('section')">
+            SECTIONS
+        </button>
+
+        <button class="filter" onclick="filterPortfolio('elevation')">
+            ELEVATIONS
+        </button>
+
+    </div>
+
+
+    <div class="portfolio">
+
+
+        <!-- EXTERIOR -->
+
+        <div class="portfolio-item exterior">
+
+            <img
+                onclick="openImage(this.src)"
+                src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=85"
+                alt="3D exterior render">
+
+            <div class="portfolio-info">
+                <small>3D EXTERIOR</small>
+                <h3>Modern Residential Villa</h3>
+            </div>
+
+        </div>
+
+
+        <div class="portfolio-item exterior">
+
+            <img
+                onclick="openImage(this.src)"
+                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85"
+                alt="Luxury exterior">
+
+            <div class="portfolio-info">
+                <small>3D EXTERIOR</small>
+                <h3>Luxury Residence</h3>
+            </div>
+
+        </div>
+
+
+        <div class="portfolio-item exterior">
+
+            <img
+                onclick="openImage(this.src)"
+                src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85"
+                alt="Modern architectural space">
+
+            <div class="portfolio-info">
+                <small>3D EXTERIOR</small>
+                <h3>Contemporary Architecture</h3>
+            </div>
+
+        </div>
+
+
+        <!-- INTERIOR -->
+
+        <div class="portfolio-item interior">
+
+            <img
+                onclick="openImage(this.src)"
+                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"
+                alt="Interior rendering">
+
+            <div class="portfolio-info">
+                <small>3D INTERIOR</small>
+                <h3>Modern Living Room</h3>
+            </div>
+
+        </div>
+
+
+        <div class="portfolio-item interior">
+
+            <img
+                onclick="openImage(this.src)"
+                src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=85"
+                alt="Modern kitchen">
+
+            <div class="portfolio-info">
+                <small>3D INTERIOR</small>
+                <h3>Contemporary Kitchen</h3>
+            </div>
+
+        </div>
+
+
+        <div class="portfolio-item interior">
+
+            <img
+                onclick="openImage(this.src)"
+                src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1200&q=85"
+                alt="Bedroom interior">
+
+            <div class="portfolio-info">
+                <small>3D INTERIOR</small>
+                <h3>Luxury Bedroom</h3>
+            </div>
+
+        </div>
+
+
+        <!-- FLOOR PLANS -->
+
+        <div class="portfolio-item plan">
+
+            <img
+                onclick="openImage(this.src)"
+                src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=85"
+                alt="Architectural floor plan">
+
+            <div class="portfolio-info">
+                <small>FLOOR PLAN</small>
+                <h3>Residential Floor Plan</h3>
+            </div>
+
+        </div>
+
+
+        <div class="portfolio-item plan">
+
+            <img
+                onclick="openImage(this.src)"
+                src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=85"
+                alt="Architectural drawings">
+
+            <div class="portfolio-info">
+                <small>FLOOR PLAN</small>
+                <h3>Detailed Planning Drawing</h3>
+            </div>
+
+        </div>
+
+
+        <!-- SECTIONS -->
+
+        <div class="portfolio-item section">
+
+            <img
+                onclick="openImage(this.src)"
+                src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=85"
+                alt="Architectural construction">
+
+            <div class="portfolio-info">
+                <small>SECTION</small>
+                <h3>Building Section Study</h3>
+            </div>
+
+        </div>
+
+
+        <!-- ELEVATION -->
+
+        <div class="portfolio-item elevation">
+
+            <img
+                onclick="openImage(this.src)"
+                src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85"
+                alt="Building elevation">
+
+            <div class="portfolio-info">
+                <small>ELEVATION</small>
+                <h3>Architectural Elevation</h3>
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================
+     PROCESS
+================================ -->
+
+<section class="process" id="process">
+
+    <div class="section-title">
+
+        <small>HOW WE WORK</small>
+
+        <h2>
+            From Idea To Reality
+        </h2>
+
+    </div>
+
+
+    <div class="process-grid">
+
+        <div class="process-step">
+
+            <strong>01</strong>
+
+            <h3>Consultation</h3>
+
+            <p>
+                We understand your site, requirements,
+                budget and design vision.
+            </p>
+
+        </div>
+
+
+        <div class="process-step">
+
+            <strong>02</strong>
+
+            <h3>Concept Design</h3>
+
+            <p>
+                We develop concepts, layouts and
+                architectural ideas.
+            </p>
+
+        </div>
+
+
+        <div class="process-step">
+
+            <strong>03</strong>
+
+            <h3>Development</h3>
+
+            <p>
+                Plans, sections, elevations and
+                3D visualizations are developed.
+            </p>
+
+        </div>
+
+
+        <div class="process-step">
+
+            <strong>04</strong>
+
+            <h3>Final Delivery</h3>
+
+            <p>
+                You receive the final drawings,
+                visuals and project documentation.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================
+     REGISTER
+================================ -->
+
+<section class="register" id="register">
+
+    <div class="register-grid">
+
+        <div>
+
+            <div class="hero-label">
+                START YOUR PROJECT
+            </div>
+
+            <h2>
+                Have A Project<br>
+                <span>In Mind?</span>
+            </h2>
+
+            <p>
+                Tell us about your project and we will
+                get back to you to discuss how we can
+                bring your ideas to life.
+            </p>
+
+            <br>
+
+            <p>
+                ✓ Residential Architecture<br>
+                ✓ Commercial Architecture<br>
+                ✓ 3D Rendering<br>
+                ✓ Interior Design<br>
+                ✓ Technical Drawings
+            </p>
+
+        </div>
+
+
+        <div class="form-box">
+
+            <form onsubmit="sendWhatsApp(event)">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Full Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email Address"
+                    required
+                >
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="WhatsApp Number"
+                    required
+                >
+
+                <select id="service" required>
+
+                    <option value="">
+                        Select Service
+                    </option>
+
+                    <option>
+                        Architecture
+                    </option>
+
+                    <option>
+                        Floor Plans
+                    </option>
+
+                    <option>
+                        3D Exterior Rendering
+                    </option>
+
+                    <option>
+                        3D Interior Rendering
+                    </option>
+
+                    <option>
+                        Interior Design
+                    </option>
+
+                    <option>
+                        Elevations & Sections
+                    </option>
+
+                </select>
+
+
+                <textarea
+                    id="message"
+                    placeholder="Tell us about your project..."
+                    required
+                ></textarea>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-yellow"
+                >
+                    Send Project Request
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================
+     CONTACT
+================================ -->
+
+<section id="contact">
+
+    <div class="contact-grid">
+
+        <div>
+
+            <div class="section-title">
+
+                <small>GET IN TOUCH</small>
+
+                <h2>
+                    Let's Create Something
+                    Great Together.
+                </h2>
+
+                <p>
+                    Have an idea for a new home,
+                    commercial project or interior?
+                    Let's talk.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="contact-info">
+
+            <a
+                href="mailto:gitundastephen69@gmail.com"
+                class="contact-item"
+            >
+
+                <small>Email</small>
+
+                <strong>
+                    gitundastephen69@gmail.com
+                </strong>
+
+            </a>
+
+
+            <a
+                href="https://wa.me/254711195327"
+                target="_blank"
+                class="contact-item"
+            >
+
+                <small>WhatsApp</small>
+
+                <strong>
+                    +254 711 195 327
+                </strong>
+
+            </a>
+
+
+            <div class="contact-item">
+
+                <small>Location</small>
+
+                <strong>
+                    Nairobi, Kenya
+                </strong>
+
+            </div>
+
+
+            <a
+                href="https://wa.me/254711195327"
+                target="_blank"
+                class="btn btn-yellow"
+                style="text-align:center"
+            >
+                Chat On WhatsApp
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================================
+     FOOTER
+================================ -->
+
+<footer>
+
+    <div class="footer-grid">
+
+
+        <div>
+
+            <div class="logo">
+
+                <div class="logo-symbol">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+                <div class="logo-text">
+
+                    <strong style="color:white">
+                        JOHN STEPHEN DESIGNS
+                    </strong>
+
+                    <small style="color:#9ca3af">
+                        ARCHITECTURE • DESIGN
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <p>
+                Architecture, interior design,
+                visualization and technical
+                drawing services.
+            </p>
+
+            <div class="socials">
+
+                <a href="#">in</a>
+                <a href="#">ig</a>
+                <a href="#">be</a>
+
+            </div>
+
+        </div>
+
+
+        <div>
+
+            <h4>QUICK LINKS</h4>
+
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#portfolio">Portfolio</a>
+
+        </div>
+
+
+        <div>
+
+            <h4>SERVICES</h4>
+
+            <a href="#services">Architecture</a>
+            <a href="#services">3D Visualization</a>
+            <a href="#services">Interior Design</a>
+            <a href="#services">Technical Drawings</a>
+
+        </div>
+
+
+        <div>
+
+            <h4>CONTACT</h4>
+
+            <p>Nairobi, Kenya</p>
+
+            <p>
+                gitundastephen69@gmail.com
+            </p>
+
+            <p>
+                +254 711 195 327
+            </p>
+
+            <a
+                href="#register"
+                class="nav-button"
+                style="display:inline-block;margin-top:10px"
+            >
+                Start A Project
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 John Stephen Designs.
+        All Rights Reserved.
+
+    </div>
+
+</footer>
+
+
+
+<!-- ================================
+     IMAGE LIGHTBOX
+================================ -->
+
+<div
+    class="lightbox"
+    id="lightbox"
+    onclick="closeImage()"
+>
+
+    <div
+        class="close-lightbox"
+        onclick="closeImage()"
+    >
+        ×
+    </div>
+
+    <img id="lightboxImage" src="" alt="">
+
+</div>
+
+
+
+<script>
+
+/* ================================
+   MOBILE MENU
+================================ */
+
+function toggleMenu() {
+
+    const nav =
+        document.getElementById("navigation");
+
+    nav.classList.toggle("active");
+
+}
+
+
+/* ================================
+   PORTFOLIO FILTER
+================================ */
+
+function filterPortfolio(category) {
+
+    const items =
+        document.querySelectorAll(".portfolio-item");
+
+    const buttons =
+        document.querySelectorAll(".filter");
+
+
+    buttons.forEach(button => {
+
+        button.classList.remove("active");
+
+    });
+
+
+    event.target.classList.add("active");
+
+
+    items.forEach(item => {
+
+        if (category === "all") {
+
+            item.classList.remove("hidden");
+
+        } else {
+
+            if (item.classList.contains(category)) {
+
+                item.classList.remove("hidden");
+
+            } else {
+
+                item.classList.add("hidden");
+
+            }
+
+        }
+
+    });
+
+}
+
+
+/* ================================
+   LIGHTBOX
+================================ */
+
+function openImage(src) {
+
+    const lightbox =
+        document.getElementById("lightbox");
+
+    const image =
+        document.getElementById("lightboxImage");
+
+    image.src = src;
+
+    lightbox.classList.add("active");
+
+}
+
+
+function closeImage() {
+
+    document
+        .getElementById("lightbox")
+        .classList.remove("active");
+
+}
+
+
+/* ================================
+   WHATSAPP FORM
+================================ */
+
+function sendWhatsApp(event) {
+
+    event.preventDefault();
+
+
+    const name =
+        document.getElementById("name").value;
+
+    const email =
+        document.getElementById("email").value;
+
+    const phone =
+        document.getElementById("phone").value;
+
+    const service =
+        document.getElementById("service").value;
+
+    const message =
+        document.getElementById("message").value;
+
+
+    const text =
+        "Hello John Stephen Designs,%0A%0A" +
+
+        "I would like to start a project.%0A%0A" +
+
+        "Name: " + name + "%0A" +
+
+        "Email: " + email + "%0A" +
+
+        "WhatsApp: " + phone + "%0A" +
+
+        "Service: " + service + "%0A%0A" +
+
+        "Project Details:%0A" +
+        message;
+
+
+    window.open(
+        "https://wa.me/254711195327?text=" + text,
+        "_blank"
+    );
+
+}
+
+
+/* ================================
+   CLOSE MENU AFTER CLICK
+================================ */
+
+document.querySelectorAll("nav a")
+.forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        document
+            .getElementById("navigation")
+            .classList.remove("active");
+
+    });
+
+});
+
+
+/* ================================
+   ESCAPE LIGHTBOX
+================================ */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closeImage();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
